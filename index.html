@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ff">
+  <title>Word Club — Solutions Elementary · Unit 1</title>
+  <style>
+    :root{color-scheme:light;--ink:#292545;--muted:#696780;--purple:#6552cc;--border:#e4e1f2;--pink:#f5dce9;--green:#207b61;--red:#ad4158}
+    *{box-sizing:border-box}body{margin:0;background:#f5f4ff;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #a89af3;outline-offset:3px}
+    .wrap{max-width:1080px;margin:auto;padding:28px 24px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:850;letter-spacing:-.04em;font-size:1.3rem}.brand span{color:var(--purple)}.tag{border:1px solid #ddd8f4;background:#fff;padding:7px 13px;border-radius:99px;font-size:.85rem;font-weight:700;color:#625d82}
+    .intro{display:grid;grid-template-columns:1fr auto;align-items:end;gap:16px;margin:52px 0 28px}.eyebrow{color:var(--purple);font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}h1{font-size:clamp(2.3rem,6vw,4.3rem);line-height:1.04;letter-spacing:-.06em;margin:10px 0 13px}h1 span{color:var(--purple)}.intro p{margin:0;color:var(--muted);font-size:1.05rem}.decoration{width:115px;height:115px;border-radius:32px;background:#dfd9ff;display:grid;place-items:center;font-size:3.5rem;transform:rotate(8deg)}
+    .workspace{background:white;border:1px solid var(--border);border-radius:25px;box-shadow:0 18px 55px #3530650b;padding:25px}.settings{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid #efedf7;padding-bottom:20px}.label{display:block;color:var(--muted);font-size:.83rem;font-weight:750;margin-bottom:8px}.group{display:flex;flex-wrap:wrap;gap:7px}.pill,.mode{border:1px solid var(--border);background:white;color:#55506e;border-radius:10px;padding:9px 13px;font-weight:700}.pill.active{background:#efecff;color:#5543b8;border-color:#d7cffb}.modes{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.mode.active{background:var(--ink);color:white;border-color:var(--ink)}
+    .panel{min-height:310px;background:#f8f7ff;border:1px solid #eeebfa;border-radius:19px;padding:clamp(20px,4vw,36px)}.panelhead{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.88rem;font-weight:700}.word-area{text-align:center;max-width:630px;margin:25px auto 0}.hint{text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;font-weight:800;color:#8983a8}.word{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;letter-spacing:-.045em;line-height:1.15;margin:12px 0 14px;overflow-wrap:anywhere}.translation{font-size:1.3rem;font-weight:650;color:#514675;min-height:2em}.placeholder{color:#8a85a0;font-size:1rem;font-weight:500}.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:22px}.btn{border:1px solid #ddd9ec;border-radius:12px;background:white;color:var(--ink);padding:11px 18px;font-weight:750}.btn.primary{background:var(--purple);border-color:var(--purple);color:white}.btn:disabled{opacity:.45;cursor:default}.btn:hover:not(:disabled),.choice:hover:not(:disabled){filter:brightness(.97)}.sound{border:0;background:none;color:var(--purple);padding:5px 8px;font-weight:750}.foot{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:18px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}.progress{height:7px;background:#ece9f7;border-radius:9px;overflow:hidden;flex:1;min-width:130px}.progress span{display:block;height:100%;background:#8b79ea;border-radius:9px;transition:width .2s}
+    .choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:23px auto 0;max-width:680px}.choice{min-height:56px;border:1px solid #ded9ef;border-radius:12px;background:white;color:var(--ink);padding:10px 14px;font-weight:700;text-align:left}.choice.correct{background:#e0f5ec;border-color:#90d8bb;color:#176b51}.choice.wrong{background:#fce8ed;border-color:#e6acb9;color:#a23249}.feedback{min-height:1.7em;text-align:center;margin:15px 0 0;font-weight:750}.good{color:var(--green)}.bad{color:var(--red)}.answerform{display:flex;max-width:520px;margin:24px auto 0;gap:8px}.answerform input,.search{width:100%;min-width:0;border:1px solid #dcd7ed;border-radius:12px;background:white;padding:12px 14px;color:var(--ink)}.list-head{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}.search{max-width:270px}.wordlist{display:grid;grid-template-columns:1fr 1fr;gap:0 30px;margin-top:18px}.row{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid #eae7f4}.row b{overflow-wrap:anywhere}.row span{text-align:right;color:var(--muted)}.empty{color:var(--muted)}.notice{margin:18px 2px 0;color:var(--muted);font-size:.9rem}footer{text-align:center;color:#8b87a1;margin-top:24px;font-size:.85rem}
+    @media(max-width:600px){.wrap{padding:20px 15px 40px}.intro{margin:38px 0 23px}.decoration{width:72px;height:72px;font-size:2.2rem;border-radius:22px}.workspace{padding:16px;border-radius:19px}.settings{gap:15px}.panel{padding:22px 16px}.choices,.wordlist{grid-template-columns:1fr}.answerform{flex-wrap:wrap}.answerform .btn{width:100%}.top .tag{font-size:.75rem}.row{font-size:.94rem}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div class="brand">word<span>club</span> ✳</div><div class="tag">SOLUTIONS ELEMENTARY</div></header>
+  <section class="intro"><div><div class="eyebrow">Тренажёр английских слов</div><h1>Solutions<br><span>Elementary</span></h1><p>Выбери учебник или тетрадь, затем урок — и начинай тренировку.</p></div><div class="decoration" aria-hidden="true">✦</div></section>
+  <section class="workspace" aria-label="Тренажёр слов">
+    <div class="settings"><div><span class="label">Откуда слова?</span><div class="group" id="sources"></div></div><div><span class="label">Урок</span><div class="group" id="sets"></div></div><div><span class="label">Направление</span><div class="group" id="directions"></div></div></div>
+    <nav class="modes" aria-label="Режим тренировки" id="modes"></nav>
+    <div class="panel" id="panel"></div>
+    <div class="foot" id="foot"></div>
+  </section>
+  <p class="notice">Подсказка: в карточках сначала попробуй вспомнить перевод, а затем открой ответ.</p>
+  <footer>Made for curious minds ✳</footer>
+</main>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
